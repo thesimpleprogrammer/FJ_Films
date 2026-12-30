@@ -1,9 +1,9 @@
 import Image, { StaticImageData } from "next/image";
 import Link from "next/link";
 import SignOutUser from "./src/components/signOutUser";
-import hero from "../public/bgPhoto2.jpg";
+import hero from "../public/bgPhoto2.JPG";
 import work1 from "../public/bgPhoto1.jpg";
-import work2 from "../public/bgPhoto3.jpg";
+import work2 from "../public/bgPhoto3.JPG";
 import photo from "../public/2150639515.jpg";
 import video from "../public/17039.jpg";
 import marketing from "../public/2073.jpg";
