@@ -71,7 +71,7 @@ export default function About({ photographyAboutData, userData }: any) {
               </div>
             </div>
             <a
-              href=""
+              href="/package-form"
               className=" w-fit px-5 py-3 border border-black hover:bg-black hover:text-white transition-colors duration-300"
             >
               Let&apos;s Get In Touch

@@ -63,7 +63,7 @@ export default function Packages() {
   return (
     <Suspense fallback={<div>Loading Packages...</div>}>
     <div
-      className="py-20 px-16 md:px-20 border-y border-gray-400"
+      className="py-16 px-4 md:py-20 md:px-20 border-y border-gray-400"
       id="Packages"
     >
       <div className="w-full flex flex-col gap-5">
@@ -71,7 +71,7 @@ export default function Packages() {
         {packages.map((_package: Package, index) => (
           <div
             key={index}
-            className={`flex justify-between border-t-16 bg-white p-5 w-full ${
+            className={`flex flex-col md:flex-row justify-between gap-4 border-t-16 bg-white p-5 w-full ${
               _package.tier === `BRONZE` && `border-[${_package.color}]`
             } ${_package.tier === `SILVER` && `border-[${_package.color}]`} ${
               _package.tier === `GOLD` && `border-[${_package.color}]`
@@ -99,7 +99,7 @@ export default function Packages() {
                 Deliverable Timeframe
               </p> */}
             </div>
-            <div className="w-fit self-end">
+            <div className="w-fit self-start md:self-end">
               <a
                 href={`/package-form?package=${_package.tier}`}
                 className={`flex items-center gap-5 px-4 py-2 bg-[var(--pkg-color)]

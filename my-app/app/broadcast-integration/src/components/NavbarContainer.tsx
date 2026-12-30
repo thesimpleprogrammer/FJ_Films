@@ -1,5 +1,5 @@
 import { createClient } from "@/utils/supabase/server";
-import Navbar from "./navbar";
+import Navbar from "@/app/src/components/Navbar";
 
 export default async function NavbarContainer() {
   const supabase = await createClient();
@@ -11,6 +11,12 @@ export default async function NavbarContainer() {
     { name: "Press", url: "#press" },
     { name: "Contact", url: "#contact" },
   ];
-  return <Navbar user_page={user_page} links={links} title={"Broadcast Integeration"} />;
+  return (
+    <>
+      <Navbar user_page={user_page} links={links} title={"Broadcast Integration"} />
+      {/* spacer: the navbar is fixed, so it would cover the hero */}
+      <div className="h-32" />
+    </>
+  );
 }
 

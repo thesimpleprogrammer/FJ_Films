@@ -14,8 +14,8 @@ export default function Completed({ section4Data, userData }: any) {
   };
 
   return (
-    <div id="Projects" className="p-20 w-full text-white">
-      {/* <h1 className="text-5xl w-[70%] mb-10">
+    <div id="Projects" className="px-6 py-16 md:p-20 w-full text-white">
+      {/* <h1 className="text-3xl md:text-5xl w-full md:w-[70%] mb-10">
         Every completed project reflects our commitment to quality, timeliness,
         and your satisfaction. Let our results speak for themselves.
       </h1> */}
@@ -26,7 +26,7 @@ export default function Completed({ section4Data, userData }: any) {
         }}
         user={userData.user}
         as="h1"
-        className="text-5xl w-[70%] mb-10"
+        className="text-3xl md:text-5xl w-full md:w-[70%] mb-10"
         style={{ width: "fit-content" }}
         setFinished={setFinished}
         >
@@ -34,7 +34,7 @@ export default function Completed({ section4Data, userData }: any) {
         </ReusableEditableText>
 
       <div className="flex flex-col lg:flex-row ">
-        <div className="flex items-centerw-full p-10 ">
+        <div className="flex flex-col sm:flex-row items-start gap-6 w-full py-6 md:p-10 ">
           {/* <h3 className="mb-7">
             We help brands grow through smart digital marketing — from ads and
             SEO to content and strategy.

@@ -34,10 +34,10 @@ import NavbarContainer from "./src/components/NavbarContainer";
 import Clients from "../digital-marketing/clients";
 // Sample data - swap with API calls to CMS
 
-export default function BroadcastIntegration () {
+export default function BroadcastIntegration() {
 
   return (
-    <div className="min-h-screen text-white antialiased"> 
+    <div className="min-h-screen text-white antialiased">
       {/* <NavBar /> */}
       <NavbarContainer />
       <HeroContainer />
@@ -54,8 +54,8 @@ export default function BroadcastIntegration () {
   );
 }
 
- {/* Accessibility & performance notes (developer-facing) */}
-      {/*
+{/* Accessibility & performance notes (developer-facing) */ }
+{/*
         - Provide descriptive alt tags for images and captions for video/audio.
         - Use lazy-loading for images: <img loading="lazy" />
         - Serve optimized media (H.264 or H.265 for video, AAC for audio) via CDN.

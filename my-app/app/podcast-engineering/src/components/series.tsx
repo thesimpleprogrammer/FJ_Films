@@ -113,13 +113,13 @@ export default function Series({
   };
 
   return (
-    <div className="text-white py-32 px-20" id="Episodes">
-      <h1 className="text-6xl pb-20">Series</h1>
+    <div className="text-white py-20 px-6 md:py-32 md:px-20" id="Episodes">
+      <h1 className="text-4xl md:text-6xl pb-10 md:pb-20">Series</h1>
       <ul>
         {episodes?.map((episode, index) => (
           <li
             key={index}
-            className="flex flex-col md:flex-row justify-between pt-15 md:pt-10 p-10 gap-8 lg:gap-0 border-y border-white relative group"
+            className="flex flex-col md:flex-row justify-between py-10 md:p-10 gap-8 lg:gap-0 border-y border-white relative group"
           >
             {episode.content.image && (
               <Image
@@ -130,13 +130,14 @@ export default function Series({
                 priority
                 placeholder="empty"
                 unoptimized
+                className="w-full h-auto md:w-[300px]"
               />
             )}
             <div className="w-full md:w-[60%] flex flex-col gap-5 lg:gap-0 justify-between">
               <p>
                 Episode {episode.content.episodeNumber} \ {episode.content.date}
               </p>
-              <h2 className="text-5xl">{episode.content.title}</h2>
+              <h2 className="text-3xl md:text-5xl">{episode.content.title}</h2>
               <div className="flex flex-row gap-3">
                 <a href={episode.content.linkAudio} target="_blank">
                   <button className="border border-white hover:bg-white hover:text-black px-4 py-2 transition-colors duration-300 hover:cursor-pointer">

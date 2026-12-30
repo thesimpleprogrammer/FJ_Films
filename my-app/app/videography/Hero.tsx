@@ -73,8 +73,10 @@ export default function Hero({
   }, [changed]);
 
   const onClick = (item: any) => {
-    if(user_hero.user){setElement(item);
-    console.log("element1: " + element);}
+    if (user_hero.user) {
+      setElement(item);
+      console.log("element1: " + element);
+    }
   };
 
   const onBg = async () => {
@@ -84,11 +86,11 @@ export default function Hero({
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLSpanElement>) => {
-  if (e.key === "Enter") {
-    e.preventDefault(); // prevents newline from being added
-    onDone();
-  }
-};
+    if (e.key === "Enter") {
+      e.preventDefault(); // prevents newline from being added
+      onDone();
+    }
+  };
 
   return (
     <div className="w-full h-fit overflow-clip relative" id="Home">
@@ -106,11 +108,10 @@ export default function Hero({
             <div
               onClick={onBg}
               onKeyDown={handleKeyDown}
-              className={`w-full h-full transition-opacity ${
-                element !== ""
+              className={`w-full h-full transition-opacity ${element !== ""
                   ? `opacity-50 z-40 pointer-events-auto`
                   : `opacity-0 z-20 pointer-events-none`
-              } bg-black absolute top-0 left-0`}
+                } bg-black absolute top-0 left-0`}
             />
 
             {element === "videography_section1_h1" && user_hero.user ? (
@@ -128,10 +129,9 @@ export default function Hero({
               </div>
             ) : (
               <h1
-                onClick={() => {onClick("videography_section1_h1")}}
-                className={`w-fit mx-auto text-7xl p-3 ${user_hero.user && `hover:border hover:border-white hover:rounded-md hover:cursor-pointer`} ${
-                  element === "videography_section1_h1" && user_hero.user ? "z-50" : "z-30"
-                }`}
+                onClick={() => { onClick("videography_section1_h1") }}
+                className={`w-fit mx-auto text-7xl p-3 ${user_hero.user && `hover:border hover:border-white hover:rounded-md hover:cursor-pointer`} ${element === "videography_section1_h1" && user_hero.user ? "z-50" : "z-30"
+                  }`}
               >
                 {getContent("videography_section1_h1")}
               </h1>
@@ -153,9 +153,8 @@ export default function Hero({
             ) : (
               <h3
                 onClick={() => onClick("videography_section1_h3")}
-                className={`w-fit mx-auto text-2xl p-3 ${user_hero.user && `hover:border hover:border-white hover:rounded-md hover:cursor-pointer`} ${
-                  element === "videography_section1_h3" && user_hero.user ? "z-50" : "z-30"
-                }`}
+                className={`w-fit mx-auto text-2xl p-3 ${user_hero.user && `hover:border hover:border-white hover:rounded-md hover:cursor-pointer`} ${element === "videography_section1_h3" && user_hero.user ? "z-50" : "z-30"
+                  }`}
               >
                 {getContent("videography_section1_h3")}
               </h3>
@@ -163,9 +162,8 @@ export default function Hero({
 
             {element === "videography_section1_paragraph" && user_hero.user ? (
               <div
-                className={`${
-                  element === "videography_section1_paragraph" ? `z-50` : `z-30`
-                } w-fit mx-auto flex flex-row relative border border-white rounded-md py-3`}
+                className={`${element === "videography_section1_paragraph" ? `z-50` : `z-30`
+                  } w-fit mx-auto flex flex-row relative border border-white rounded-md py-3`}
               >
                 <span
                   ref={refs.videography_section1_paragraph}
@@ -188,9 +186,8 @@ export default function Hero({
                 //   }`
                 // } py-3`}
 
-                className={`w-fit mx-auto p-3 ${user_hero.user && `hover:border hover:border-white hover:rounded-md hover:cursor-pointer`} ${
-                  element === "videography_section1_paragraph" && user_hero.user ? "z-50" : "z-30"
-                }`}
+                className={`w-fit mx-auto p-3 ${user_hero.user && `hover:border hover:border-white hover:rounded-md hover:cursor-pointer`} ${element === "videography_section1_paragraph" && user_hero.user ? "z-50" : "z-30"
+                  }`}
               >
                 {getContent("videography_section1_paragraph")}
               </p>
@@ -199,7 +196,7 @@ export default function Hero({
               className={`flex flex-col lg:flex-row w-full lg:w-[50%] gap-4 mx-auto justify-center mt-8 z-30`}
             >
               <a
-                href=""
+                href="/package-form"
                 className="px-5 py-3 border border-white hover:bg-white hover:text-blue-950 transition-colors"
               >
                 Let&apos;s Get In Touch

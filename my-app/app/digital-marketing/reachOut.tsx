@@ -1,11 +1,11 @@
 export default function ReachOut() {
   return (
-    <div className="flex flex-col lg:flex-row items-center justify-center gap-5 h-fit text-white py-20 px-15 lg:px-32 bg-blue-800">
-      <h1 className="text-4xl font-bold mb-4 w-full lg:w-[50%]">
+    <div className="flex flex-col lg:flex-row items-center justify-center gap-5 h-fit text-white py-16 px-6 lg:px-32 bg-blue-800">
+      <h1 className="text-3xl md:text-4xl font-bold mb-4 w-full lg:w-[50%]">
         Let&apos;s talk about how we can transform your business!
       </h1>
       <div className="flex flex-row items-center w-full lg:w-[50%] lg:justify-end">
-        <div className="w-20 h-20 flex flex-row justify-center items-center bg-gray-900 opacity-50 rounded-full">
+        <div className="w-14 h-14 md:w-20 md:h-20 shrink-0 flex flex-row justify-center items-center bg-gray-900 opacity-50 rounded-full">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             fill="none"
@@ -21,7 +21,7 @@ export default function ReachOut() {
             />
           </svg>
           </div>
-          <div className="flex flex-col justify-center ml-4 gap-2">
+          <div className="flex min-w-0 flex-col justify-center ml-4 gap-2 [overflow-wrap:anywhere] [&_*]:max-md:text-base">
             <h6 className="text-lg">
                 Click here to inquire for more info
             </h6>

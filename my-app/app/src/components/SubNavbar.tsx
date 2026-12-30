@@ -7,11 +7,11 @@ export default function SubNavbar({ user_page, links, title }: any) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="w-full px-10 sm:px-15 md:px-20 py-8 text-white">
+    <div className="w-full px-10 sm:px-15 md:px-20 py-3 text-white">
       <div className="relative flex items-center justify-between">
 
         {/* Division Title */}
-        <h1 className="text-4xl font-bold tracking-tight">
+        <h1 className="text-2xl font-bold tracking-tight">
           {title ?? "FJ Films"}
         </h1>
 

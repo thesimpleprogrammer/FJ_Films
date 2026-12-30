@@ -17,12 +17,12 @@ export default function About({ section2Data, userData }: any) {
     };
 
   return (
-    <div id="About" className="flex flex-col lg:flex-row items-center justify-center gap-20 w-full py-36 text-white px-20">
+    <div id="About" className="flex flex-col lg:flex-row items-center justify-center gap-20 w-full py-36 text-white px-6 md:px-20">
       <div className="relative w-full lg:w-1/2">
         <Image
           src={line}
           alt="Line"
-          className="absolute bottom-0 left-0 w-[400px] h-[40px] z-10"
+          className="absolute bottom-0 left-0 w-[400px] max-w-full h-[40px] z-10"
           width={1024}
           height={768}
         />

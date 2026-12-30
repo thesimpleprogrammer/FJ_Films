@@ -152,14 +152,14 @@ export default function Services({ section3Data, userData }: any) {
   };
 
   return (
-    <div id="Services" className="bg-slate-100 p-20">
-      <h1 className="mb-20 text-4xl font-bold text-gray-900">OUR SERVICES</h1>
+    <div id="Services" className="bg-slate-100 px-6 py-16 md:p-20">
+      <h1 className="mb-10 md:mb-20 text-3xl md:text-4xl font-bold text-gray-900">OUR SERVICES</h1>
       {services.map((service) => (
         <div
           key={service.id}
-          className={`flex flex-row items-center w-full p-12 border-t ${
+          className={`flex flex-row items-center w-full py-10 md:p-12 border-t ${
             service.id == services.length && "border-b"
-          } border-gray-300 gap-12 flex-wrap lg:flex-nowrap`}
+          } border-gray-300 gap-5 md:gap-12 flex-wrap lg:flex-nowrap`}
         >
           <div className="basis-[100%] md:basis[50%] lg:basis-[10%] text-gray-700 text-xl">
             {"0" + service.id}

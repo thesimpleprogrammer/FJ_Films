@@ -16,7 +16,7 @@ export default function BookingForm() {
     email: "",
     phone: "",
     packageType: "preset",
-    selectedPackage: "Bronze",
+    selectedPackage: "Not sure",
     customDetails: "",
     budget: "",
     eventType: "",
@@ -26,24 +26,20 @@ export default function BookingForm() {
     business: "",
   });
 
-  const [chosenPackage, setChosenPackage] = useState<string | null>("Bronze");
   const [loading, setLoading] = useState(false);
 
   const PACKAGE_PRESETS: Record<string, Partial<typeof form>> = {
     BRONZE: {
       packageType: "preset",
       selectedPackage: "Bronze",
-      notes: "Bronze package selected",
     },
     SILVER: {
       packageType: "preset",
       selectedPackage: "Silver",
-      notes: "Silver package selected",
     },
     GOLD: {
       packageType: "preset",
       selectedPackage: "Gold",
-      notes: "Gold package selected",
     },
   };
 
@@ -52,16 +48,15 @@ export default function BookingForm() {
 
     if (pkg && PACKAGE_PRESETS[pkg]) {
       setForm((prev) => ({ ...prev, ...PACKAGE_PRESETS[pkg] }));
-      setChosenPackage(pkg.charAt(0) + pkg.slice(1).toLowerCase()); // Bronze/Silver/Gold
+      document.getElementById("booking-details")?.scrollIntoView({ behavior: "smooth" });
     }
 
     if (pkg === "custom") {
       setForm((prev) => ({
         ...prev,
         packageType: "custom",
-        selectedPackage: "",
+        selectedPackage: "Not sure",
       }));
-      setChosenPackage(null);
     }
   }, [searchParams]);
 
@@ -106,8 +101,34 @@ export default function BookingForm() {
             </p>
           </div>
 
+          {form.packageType === "preset" && (
+            <div className="grid gap-3 md:grid-cols-3">
+              {packages.map((p: any) => (
+                <button
+                  key={p.tier}
+                  type="button"
+                  aria-pressed={form.selectedPackage.toLowerCase() === p.tier.toLowerCase()}
+                  onClick={() => {
+                    setForm((prev) => ({
+                      ...prev,
+                      selectedPackage: p.tier.charAt(0).toUpperCase() + p.tier.slice(1).toLowerCase(),
+                    }));
+                    document.getElementById("booking-details")?.scrollIntoView({ behavior: "smooth" });
+                  }}
+                  className="rounded-xl border border-white/10 p-4 text-left text-xs text-white/70 hover:border-white/40 aria-pressed:border-white aria-pressed:bg-white/10"
+                >
+                  <span className="mb-2 block text-sm font-bold" style={{ color: p.color }}>{p.tier}</span>
+                  <span className="block">Photographers: {p.photographers}</span>
+                  <span className="block">Videographers: {p.videographers}</span>
+                  <span className="block">{p.coverage.join(" & ")}</span>
+                  <span className="block">Turnaround: {p.timeframe}</span>
+                </button>
+              ))}
+            </div>
+          )}
+
           {/* Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div id="booking-details" className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <Input
               label="Full Name"
               name="name"
@@ -131,6 +152,7 @@ export default function BookingForm() {
             <Input
               label="Event Type"
               name="eventType"
+              required
               placeholder="Wedding, concert..."
               onChange={handleChange}
             />
@@ -144,6 +166,7 @@ export default function BookingForm() {
             <Select
               label="Consultation Method"
               name="consultationMethod"
+              value={form.consultationMethod}
               onChange={handleChange}
             >
               <option>Phone Call</option>
@@ -153,6 +176,7 @@ export default function BookingForm() {
             <Select
               label="Package Type"
               name="packageType"
+              value={form.packageType}
               onChange={handleChange}
             >
               <option value="preset">Predefined Package</option>
@@ -163,14 +187,13 @@ export default function BookingForm() {
               <Select
                 label="Select Package"
                 name="selectedPackage"
-                value={chosenPackage || ""}
+                value={form.selectedPackage}
                 onChange={
-                  // setChosenPackage(e.target.value);
                   handleChange
                 }
                 packages={packages} // Pass all package info for the modal
               >
-                <option value="">Choose a package</option>
+                <option value="Not sure">Not sure yet, advise me</option>
                 <option value="Bronze">Bronze</option>
                 <option value="Silver">Silver</option>
                 <option value="Gold">Gold</option>
@@ -232,7 +255,7 @@ function Input({ label, ...props }: any) {
   );
 }
 
-function Select({ label, children, packages }: any) {
+function Select({ label, children, packages, ...props }: any) {
   const [isOpen, setIsOpen] = useState(false);
   const modalRef = useRef<HTMLDivElement | null>(null);
 
@@ -274,7 +297,7 @@ function Select({ label, children, packages }: any) {
         </label>
       )}
 
-      <select className="w-full rounded-lg border border-white/10 bg-black/40 px-4 py-3 text-sm text-white outline-none focus:border-white/30">
+      <select {...props} aria-label={label} className="w-full rounded-lg border border-white/10 bg-black/40 px-4 py-3 text-sm text-white outline-none focus:border-white/30">
         {children}
       </select>
 
